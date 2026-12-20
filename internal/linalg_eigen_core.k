@@ -1,4 +1,4 @@
-namespace core;
+namespace linalg_eigen_core;
 
 import std;
 import math;

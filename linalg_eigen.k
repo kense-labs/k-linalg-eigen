@@ -2,7 +2,7 @@ namespace linalg_eigen;
 
 import std;
 import math;
-import .internal.core;
+import .internal.linalg_eigen_core;
 
 struct EigenResult {
     ok:        bool    = false,
@@ -27,7 +27,7 @@ fn eigenpairs(a: const f64[:], n: i64) -> EigenResult {
     if a.len != n * n {
         return EigenResult { ok: false, rc: 2, .. };
     }
-    if !core::is_symmetric(a, n) {
+    if !linalg_eigen_core::is_symmetric(a, n) {
         return EigenResult { ok: false, rc: 3, .. };
     }
     var m: f64[36] = [0.0; 36];
